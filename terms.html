@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Liravia Dough Harbor</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to main) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+    /* ---------- terms page specific ---------- */
+    .terms-hero {
+      background: var(--silk);
+      border-radius: 48px 8px 48px 8px;
+      padding: 2.5rem 3.5rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e2dbd0;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.03);
+    }
+    .terms-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .terms-hero h1 em { color: var(--gold); font-style: normal; }
+    .terms-hero p {
+      font-size: 1.1rem;
+      color: #3f3d39;
+      max-width: 80%;
+      font-weight: 300;
+    }
+    .terms-block {
+      background: #fff;
+      border-radius: 32px 8px 32px 8px;
+      padding: 2.5rem 3rem;
+      border: 1px solid #e6ddd2;
+      margin: 2rem 0 3rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.01);
+    }
+    .terms-block h2 {
+      font-size: 1.8rem;
+      margin: 1.8rem 0 0.8rem;
+      border-bottom: 1px dashed var(--gold-light);
+      padding-bottom: 0.3rem;
+    }
+    .terms-block h2:first-of-type { margin-top: 0; }
+    .terms-block p {
+      margin-bottom: 1rem;
+      color: #2e2b27;
+    }
+    .terms-block ul {
+      margin: 0.5rem 0 1.5rem 1.5rem;
+      color: #2e2b27;
+    }
+    .terms-block ul li { margin-bottom: 0.4rem; }
+    .terms-block .highlight {
+      background: #faf7f0;
+      padding: 0.8rem 1.6rem;
+      border-left: 6px solid var(--gold);
+      border-radius: 12px 4px 12px 4px;
+      margin: 1.5rem 0;
+    }
+    .terms-block .highlight p { margin-bottom: 0; }
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+      .terms-hero p { max-width: 100%; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+      .terms-block { padding: 1.8rem; }
+    }
+    @media (max-width: 600px) {
+      .footer-lichess { grid-template-columns: 1fr; }
+      .terms-hero { padding: 1.8rem; }
+      .terms-hero h1 { font-size: 2.4rem; }
+      .terms-block { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation: floating pill (identical to main) -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" style="border-bottom-color: var(--gold); color:#fff;">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- terms hero -->
+  <section class="terms-hero">
+    <span class="pill-tag" style="display:inline-block; background:var(--gold-light); padding:0.2rem 1.2rem; border-radius:40px; font-size:0.8rem; font-weight:600; color:#2f2c27; letter-spacing:0.3px;">⚖️ terms of service</span>
+    <h1>Our <em>contract</em> with <br>the dough community</h1>
+    <p>By using Liravia Dough Harbor, you agree to these terms. They’re crafted with care — just like our sourdough.</p>
+  </section>
+
+  <!-- terms content -->
+  <div class="terms-block">
+    <h2>1. Acceptance of Terms</h2>
+    <p>Welcome to Liravia Dough Harbor (“we”, “us”, “our”). By accessing or using our website, you agree to be bound by these Terms of Service and our Privacy Policy. If you do not agree, please do not use the site.</p>
+
+    <h2>2. Intellectual Property</h2>
+    <p>All content — including articles, recipes, illustrations, and logos — is the property of Liravia Dough Harbor or our contributors. You may not reproduce, distribute, or create derivative works without explicit permission, except for personal, non‑commercial use.</p>
+    <ul>
+      <li>You may print or save articles for personal reference.</li>
+      <li>Any commercial use requires prior written consent.</li>
+    </ul>
+
+    <h2>3. User Contributions</h2>
+    <p>We love hearing from our community. If you submit comments, feedback, or other content, you grant us a non‑exclusive, royalty‑free license to use, adapt, and publish it. You retain ownership, but we may feature your contributions.</p>
+    <div class="highlight">
+      <p><strong>✦ Good faith:</strong> Please be respectful. We reserve the right to remove any content that is offensive, spammy, or otherwise inappropriate.</p>
+    </div>
+
+    <h2>4. Accuracy & Disclaimer</h2>
+    <p>We strive for precision, but baking is an art and a science. All recipes, techniques, and information are provided “as is” without warranties. We are not liable for any outcomes, including failed loaves or burnt crusts.</p>
+    <ul>
+      <li>Always use your own judgment when baking.</li>
+      <li>Consult a professional for dietary or medical advice.</li>
+    </ul>
+
+    <h2>5. External Links</h2>
+    <p>Our site may link to third‑party websites. We are not responsible for their content or practices. Links are provided for convenience and do not imply endorsement.</p>
+
+    <h2>6. Termination</h2>
+    <p>We may terminate or suspend access to our service at any time, without notice, for conduct that violates these terms or is otherwise harmful to the community.</p>
+
+    <h2>7. Changes to Terms</h2>
+    <p>We may update these terms periodically. The most current version will always be posted on this page. Continued use after changes constitutes acceptance.</p>
+
+    <h2>8. Contact</h2>
+    <p>If you have questions about these terms, reach out via our <a href="contact.html" style="color: var(--gold); border-bottom: 1px dotted var(--gold);">Contact page</a>.</p>
+    <p style="margin-top: 1.5rem; font-style: italic; color: #5e5952;">— Last updated: July 2026</p>
+  </div>
+
+  <!-- footer: unique layered (exactly as main) -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="privacy.html">Privacy</a><br><a href="terms.html">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclamier.html">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+</div>
+</body>
+</html>

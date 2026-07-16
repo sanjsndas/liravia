@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liravia Dough · Cookies</title>
+  <!-- premium typography: inter & source serif pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to main) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill (unique) ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+    /* ----- cookies hero (panorama variant) ----- */
+    .cookies-panorama {
+      background: var(--silk);
+      border-radius: 48px 48px 48px 8px;
+      padding: 2.5rem 3rem;
+      margin: 1rem 0 3rem;
+      border: 1px solid #e8e0d6;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.05);
+    }
+    .cookies-panorama h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+    .cookies-panorama h1 em { color: var(--gold); font-style: normal; }
+    .cookies-panorama .sub {
+      font-size: 1.1rem;
+      color: #3f3d39;
+      max-width: 80%;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .pill-tag {
+      display: inline-block; 
+      background: var(--gold-light); 
+      padding:0.25rem 1.2rem; 
+      border-radius:40px; 
+      font-size:0.8rem; 
+      font-weight:600; 
+      color:#2f2c27; 
+      letter-spacing:0.3px;
+      margin-bottom: 0.75rem;
+    }
+    /* ----- cookies content (unique card) ----- */
+    .cookies-card {
+      background: #fff;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.5rem 3rem;
+      border: 1px solid #e6ddd2;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      margin: 2rem 0 3rem;
+    }
+    .cookies-card h2 {
+      font-size: 1.8rem;
+      margin: 1.8rem 0 0.6rem;
+      font-weight: 600;
+    }
+    .cookies-card h2:first-of-type { margin-top: 0; }
+    .cookies-card p {
+      color: #2c2a26;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .cookies-card ul {
+      margin: 0.5rem 0 1.5rem 1.5rem;
+      color: #2c2a26;
+    }
+    .cookies-card ul li { margin-bottom: 0.5rem; }
+    .cookies-highlight {
+      background: #f4f1eb;
+      border-left: 6px solid var(--gold);
+      padding: 1.2rem 1.8rem;
+      border-radius: 20px 8px 20px 8px;
+      margin: 1.5rem 0;
+    }
+    .cookies-highlight p { margin-bottom: 0; }
+    /* cookie table */
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.9rem;
+      background: #faf8f5;
+      border-radius: 20px 8px 20px 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .cookie-table th {
+      background: #e8e0d6;
+      color: #1d1c1a;
+      font-weight: 600;
+      padding: 0.8rem 1rem;
+      text-align: left;
+    }
+    .cookie-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #e6ddd2;
+    }
+    .cookie-table tr:last-child td { border-bottom: none; }
+    /* ----- footer (identical) ----- */
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .cookies-panorama { padding: 1.8rem; }
+      .cookies-panorama h1 { font-size: 2.4rem; }
+      .cookies-card { padding: 1.8rem; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+    }
+    @media (max-width: 600px) {
+      .footer-lichess { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .cookies-panorama { padding: 1.2rem; }
+      .cookies-card { padding: 1.5rem; }
+      .cookie-table { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation: floating pill (exactly as main) -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html" style="border-bottom-color: var(--gold);">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- cookies panorama -->
+  <section class="cookies-panorama">
+    <span class="pill-tag">🍪 crumb‑conscious</span>
+    <h1>Cookie <em>policy</em></h1>
+    <div class="sub">We use cookies to make your visit as warm and seamless as a fresh loaf. Here’s everything you need to know.</div>
+    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.8rem;">
+      <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc; font-size:0.85rem;">📋 last updated: April 2026</span>
+      <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc; font-size:0.85rem;">✅ GDPR & ePrivacy compliant</span>
+    </div>
+  </section>
+
+  <!-- cookies content card -->
+  <div class="cookies-card">
+    <h2>1. What are cookies?</h2>
+    <p>Cookies are small text files stored on your device when you visit a website. They help us remember your preferences, understand how you interact with our content, and improve your overall experience. Think of them as the gentle starter that makes everything better.</p>
+
+    <div class="cookies-highlight">
+      <p><strong>🥖 our philosophy:</strong> we use only essential and performance cookies. No creepy trackers, no data vultures — just the ingredients needed for a smooth, transparent browsing experience.</p>
+    </div>
+
+    <h2>2. How we use cookies</h2>
+    <p>We use cookies to:</p>
+    <ul>
+      <li><strong>Strictly necessary</strong> — ensure the site works properly (e.g., navigation, security).</li>
+      <li><strong>Performance & analytics</strong> — collect anonymised data about how you use the site (e.g., which recipes are most popular).</li>
+      <li><strong>Preferences</strong> — remember your settings, like language or region.</li>
+    </ul>
+    <p>We do not use targeting/advertising cookies. Your data is never sold or shared with third parties for marketing purposes.</p>
+
+    <h2>3. Cookie table</h2>
+    <p>Here is a clear breakdown of the cookies we set:</p>
+    <table class="cookie-table">
+      <thead>
+        <tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>liravia_session</td><td>Maintains your session and security</td><td>Session</td></tr>
+        <tr><td>liravia_preferences</td><td>Stores your display preferences</td><td>6 months</td></tr>
+        <tr><td>_ga (Google Analytics)</td><td>Anonymised traffic analysis</td><td>2 years</td></tr>
+        <tr><td>_gid (Google Analytics)</td><td>Anonymised traffic analysis</td><td>24 hours</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Your choices</h2>
+    <p>You are in full control. You can:</p>
+    <ul>
+      <li>Accept or decline cookies via your browser settings (most browsers allow you to block or delete cookies).</li>
+      <li>Adjust your preferences at any time by clicking the "Cookie Settings" link in the footer.</li>
+    </ul>
+    <p>Please note that disabling certain cookies may affect the functionality of the site, but you’ll still be able to enjoy our content.</p>
+
+    <h2>5. Third-party services</h2>
+    <p>We use Google Analytics to understand how our audience interacts with Liravia Dough. Google Analytics sets its own cookies (as listed above) and processes data in accordance with Google’s privacy policy. We have enabled IP anonymization to protect your identity.</p>
+
+    <h2>6. Updates to this policy</h2>
+    <p>We may update this cookie policy from time to time to reflect changes in technology or regulations. The latest version will always be published here, with the effective date noted above. We encourage you to check back periodically.</p>
+
+    <div style="margin-top: 2.5rem; border-top: 1px solid #e2dbd0; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <span style="font-size: 0.9rem; color: #4b4742;">🍪 Questions? <a href="contact.html" style="color: var(--gold); border-bottom: 1px dotted;">Contact our data team</a></span>
+      <span style="font-size: 0.9rem; color: #4b4742;">🔐 <span id="year"></span> Liravia Dough — simple, honest, delicious.</span>
+    </div>
+  </div>
+
+  <!-- footer: unique layered (identical to main) -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="privacy.html">Privacy</a><br><a href="terms.html">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclamier.html">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+
+</div>
+<script>
+  document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liravia Dough · Privacy</title>
+  <!-- premium typography: inter & source serif pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to main) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill (unique) ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+    /* ----- privacy hero (panorama variant) ----- */
+    .privacy-panorama {
+      background: var(--silk);
+      border-radius: 48px 48px 48px 8px;
+      padding: 2.5rem 3rem;
+      margin: 1rem 0 3rem;
+      border: 1px solid #e8e0d6;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.05);
+    }
+    .privacy-panorama h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+    .privacy-panorama h1 em { color: var(--gold); font-style: normal; }
+    .privacy-panorama .sub {
+      font-size: 1.1rem;
+      color: #3f3d39;
+      max-width: 80%;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .pill-tag {
+      display: inline-block; 
+      background: var(--gold-light); 
+      padding:0.25rem 1.2rem; 
+      border-radius:40px; 
+      font-size:0.8rem; 
+      font-weight:600; 
+      color:#2f2c27; 
+      letter-spacing:0.3px;
+      margin-bottom: 0.75rem;
+    }
+    /* ----- privacy content (unique card) ----- */
+    .privacy-card {
+      background: #fff;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.5rem 3rem;
+      border: 1px solid #e6ddd2;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      margin: 2rem 0 3rem;
+    }
+    .privacy-card h2 {
+      font-size: 1.8rem;
+      margin: 1.8rem 0 0.6rem;
+      font-weight: 600;
+    }
+    .privacy-card h2:first-of-type { margin-top: 0; }
+    .privacy-card p {
+      color: #2c2a26;
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .privacy-card ul {
+      margin: 0.5rem 0 1.5rem 1.5rem;
+      color: #2c2a26;
+    }
+    .privacy-card ul li { margin-bottom: 0.5rem; }
+    .privacy-highlight {
+      background: #f4f1eb;
+      border-left: 6px solid var(--gold);
+      padding: 1.2rem 1.8rem;
+      border-radius: 20px 8px 20px 8px;
+      margin: 1.5rem 0;
+    }
+    .privacy-highlight p { margin-bottom: 0; }
+    /* ----- footer (identical) ----- */
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .privacy-panorama { padding: 1.8rem; }
+      .privacy-panorama h1 { font-size: 2.4rem; }
+      .privacy-card { padding: 1.8rem; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+    }
+    @media (max-width: 600px) {
+      .footer-lichess { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .privacy-panorama { padding: 1.2rem; }
+      .privacy-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation: floating pill (exactly as main) -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html" style="border-bottom-color: var(--gold);">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- privacy panorama -->
+  <section class="privacy-panorama">
+    <span class="pill-tag">🔒 your data matters</span>
+    <h1>Privacy <em>policy</em></h1>
+    <div class="sub">We believe in transparency, just like a good sourdough. Here’s how we handle your information with care.</div>
+    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.8rem;">
+      <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc; font-size:0.85rem;">📋 last updated: April 2026</span>
+      <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc; font-size:0.85rem;">✅ GDPR & CCPA compliant</span>
+    </div>
+  </section>
+
+  <!-- privacy content card -->
+  <div class="privacy-card">
+    <h2>1. Information we collect</h2>
+    <p>We collect minimal data to keep the dough rising and the community thriving. When you visit Liravia Dough, we may receive:</p>
+    <ul>
+      <li><strong>Contact details</strong> — name, email address (if you fill out our form or subscribe).</li>
+      <li><strong>Usage data</strong> — anonymized analytics to understand which recipes and stories you love.</li>
+      <li><strong>Cookies</strong> — small crumbs of data that enhance your experience (see our <a href="cookies.html" style="color: var(--gold); border-bottom: 1px dotted;">Cookie Policy</a>).</li>
+    </ul>
+
+    <div class="privacy-highlight">
+      <p><strong>🍞 our promise:</strong> we never sell, rent, or trade your personal data. Your trust is our most important ingredient.</p>
+    </div>
+
+    <h2>2. How we use your information</h2>
+    <p>Everything we do is geared toward making your Liravia experience better. Specifically, we use your data to:</p>
+    <ul>
+      <li>Respond to your messages and inquiries (we love hearing from bakers!).</li>
+      <li>Send occasional updates about new articles, seasonal recipes, or fermentation tips — only if you opt in.</li>
+      <li>Improve our content and site performance through aggregated, non-identifiable analytics.</li>
+    </ul>
+
+    <h2>3. Data storage & security</h2>
+    <p>We treat your data like a prized levain — carefully and with respect. All information is stored on secure servers, and we regularly review our practices to ensure they meet industry standards. We retain your data only as long as necessary to fulfill the purposes outlined in this policy.</p>
+
+    <h2>4. Your rights</h2>
+    <p>You are in control of your information. You can:</p>
+    <ul>
+      <li>Request access to the personal data we hold about you.</li>
+      <li>Ask for corrections or deletion of your data.</li>
+      <li>Withdraw consent for marketing communications at any time.</li>
+    </ul>
+    <p>To exercise any of these rights, simply <a href="contact.html" style="color: var(--gold); border-bottom: 1px dotted;">reach out to us</a> — we’ll respond within 24 hours.</p>
+
+    <h2>5. Third-party services</h2>
+    <p>We occasionally use trusted third-party tools (e.g., analytics, email platforms) to help us run the site. These providers are carefully selected and bound by strict confidentiality agreements. They process data only on our behalf and in accordance with this privacy policy.</p>
+
+    <h2>6. Children’s privacy</h2>
+    <p>Liravia Dough is a space for bakers of all ages, but we do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected such data, please contact us and we will promptly remove it.</p>
+
+    <h2>7. Updates to this policy</h2>
+    <p>We may refresh this policy from time to time to reflect changes in our practices or legal requirements. We’ll always post the latest version here, and we encourage you to review it periodically. Your continued use of the site constitutes acceptance of any updates.</p>
+
+    <div style="margin-top: 2.5rem; border-top: 1px solid #e2dbd0; padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <span style="font-size: 0.9rem; color: #4b4742;">📬 Questions? <a href="contact.html" style="color: var(--gold); border-bottom: 1px dotted;">Contact our privacy team</a></span>
+      <span style="font-size: 0.9rem; color: #4b4742;">🔐 <span id="year"></span> Liravia Dough — respect, transparency, bread.</span>
+    </div>
+  </div>
+
+  <!-- footer: unique layered (identical to main) -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="privacy.html">Privacy</a><br><a href="terms.html">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclamier.html">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+
+</div>
+<script>
+  document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+</script>
+</body>
+</html>

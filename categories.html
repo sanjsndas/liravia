@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories · Liravia Dough Harbor</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (identical to main & terms) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill (identical) ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+
+    /* ---------- categories page specific ---------- */
+    .categories-hero {
+      background: var(--silk);
+      border-radius: 48px 8px 48px 8px;
+      padding: 2.5rem 3.5rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e2dbd0;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.03);
+    }
+    .categories-hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .categories-hero h1 em { color: var(--gold); font-style: normal; }
+    .categories-hero p {
+      font-size: 1.1rem;
+      color: #3f3d39;
+      max-width: 80%;
+      font-weight: 300;
+    }
+    .pill-tag {
+      display: inline-block; 
+      background: var(--gold-light); 
+      padding: 0.2rem 1.2rem; 
+      border-radius: 40px; 
+      font-size: 0.8rem; 
+      font-weight: 600; 
+      color: #2f2c27; 
+      letter-spacing: 0.3px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* category grid — artisan, warm, structured */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .category-card {
+      background: #ffffff;
+      border-radius: 32px 8px 32px 8px;
+      padding: 2rem 1.8rem;
+      border: 1px solid #e6ddd2;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+      display: flex;
+      flex-direction: column;
+    }
+    .category-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px -8px rgba(184, 148, 75, 0.08);
+      transform: translateY(-3px);
+    }
+    .category-icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .category-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+    .category-card p {
+      color: #3f3d39;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .category-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eeeae3;
+      padding-top: 0.9rem;
+      font-size: 0.8rem;
+      color: #5e5952;
+    }
+    .category-meta .count {
+      background: var(--silk);
+      padding: 0.15rem 0.9rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+    .category-meta .explore-link {
+      font-weight: 500;
+      color: var(--gold);
+      border-bottom: 1px dotted var(--gold);
+      transition: 0.2s;
+    }
+    .category-meta .explore-link:hover {
+      color: #1d1c1a;
+      border-bottom-color: #1d1c1a;
+    }
+
+    /* mini featured snippet (extra texture) */
+    .featured-bake {
+      background: #fcfaf5;
+      border-radius: 28px 8px 28px 8px;
+      padding: 1.8rem 2.2rem;
+      margin: 1.5rem 0 2.5rem;
+      border: 1px solid #e2dbd0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .featured-bake h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .featured-bake h4 span { color: var(--gold); }
+    .featured-bake p { color: #3f3d39; max-width: 70%; }
+    .featured-tag {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.3rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* footer identical to main/terms */
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+      .categories-hero p { max-width: 100%; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+      .featured-bake p { max-width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .footer-lichess { grid-template-columns: 1fr; }
+      .categories-hero { padding: 1.8rem; }
+      .categories-hero h1 { font-size: 2.4rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .featured-bake { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation: floating pill (identical) -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html" style="border-bottom-color: var(--gold); color:#fff;">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- categories hero -->
+  <section class="categories-hero">
+    <span class="pill-tag">📂 browse by category</span>
+    <h1>Explore the <em>dough</em> <br />universe</h1>
+    <p>From wild fermentation to pastry art — find your next bake, story, or technique.</p>
+  </section>
+
+  <!-- category grid -->
+  <div class="category-grid">
+    <!-- card 1 -->
+    <div class="category-card">
+      <div class="category-icon">🥖</div>
+      <h3>Artisan Sourdough</h3>
+      <p>Classic loaves, wild yeast, and the craft of slow fermentation. Recipes, scoring, and schedules.</p>
+      <div class="category-meta">
+        <span class="count">18 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 2 -->
+    <div class="category-card">
+      <div class="category-icon">🥐</div>
+      <h3>Viennoiserie</h3>
+      <p>Buttery croissants, pains au chocolat, and laminated doughs — from classic to inventive.</p>
+      <div class="category-meta">
+        <span class="count">11 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 3 -->
+    <div class="category-card">
+      <div class="category-icon">🌾</div>
+      <h3>Whole Grain & Heritage</h3>
+      <p>Ancient grains, milling, and nutty flavors. Rediscover einkorn, spelt, and rye.</p>
+      <div class="category-meta">
+        <span class="count">9 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 4 -->
+    <div class="category-card">
+      <div class="category-icon">🍞</div>
+      <h3>Enriched Doughs</h3>
+      <p>Brioche, challah, and soft milk bread. Rich, tender, and perfect for special moments.</p>
+      <div class="category-meta">
+        <span class="count">14 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 5 -->
+    <div class="category-card">
+      <div class="category-icon">🥨</div>
+      <h3>Flatbreads & Focaccia</h3>
+      <p>From classic focaccia to crispy pita and tangy sourdough flatbreads.</p>
+      <div class="category-meta">
+        <span class="count">7 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 6 -->
+    <div class="category-card">
+      <div class="category-icon">🧑‍🍳</div>
+      <h3>Techniques & Troubleshooting</h3>
+      <p>Baker’s percentages, stretch & fold, scoring, and how to rescue a sticky dough.</p>
+      <div class="category-meta">
+        <span class="count">21 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 7 -->
+    <div class="category-card">
+      <div class="category-icon">🍎</div>
+      <h3>Seasonal & Sweet</h3>
+      <p>Fruit-filled loaves, cinnamon swirls, and bakes that celebrate the harvest.</p>
+      <div class="category-meta">
+        <span class="count">13 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+    <!-- card 8 -->
+    <div class="category-card">
+      <div class="category-icon">🧈</div>
+      <h3>Sourdough Discard</h3>
+      <p>Crackers, pancakes, and savory bites — zero-waste recipes for your starter.</p>
+      <div class="category-meta">
+        <span class="count">8 articles</span>
+        <a href="#" class="explore-link">explore →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- featured bake snippet (extra texture) -->
+  <div class="featured-bake">
+    <div>
+      <h4>🔥 featured: <span>Rye & Caraway</span> sourdough</h4>
+      <p>Deep flavor, dark crust, and a tribute to Nordic baking traditions.</p>
+    </div>
+    <span class="featured-tag">new recipe</span>
+  </div>
+
+  <!-- footer: layered, identical to main -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="privacy.html">Privacy</a><br><a href="terms.html">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclamier.html">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+</div>
+</body>
+</html>

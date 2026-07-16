@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liravia Dough Harbor · Currents of Knowledge</title>
+  <!-- premium typography: inter & source serif pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    /* ----- brand identity: liravia dough harbor ----- */
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill (unique) ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+
+    /* ----- hero: editorial panorama (no standard hero) ----- */
+    .panorama {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin: 1rem 0 4rem;
+      background: var(--silk);
+      border-radius: 48px 48px 48px 8px;
+      padding: 2.5rem 3rem 2.5rem 3rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.05);
+      border: 1px solid #e8e0d6;
+    }
+    .panorama-left h1 {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      color: #1d1c1a;
+    }
+    .panorama-left h1 em { color: var(--gold); font-style: normal; }
+    .panorama-left p {
+      font-size: 1.2rem;
+      color: #3f3d39;
+      max-width: 90%;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .pill-tag {
+      display: inline-block;
+      background: var(--gold-light);
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2f2c27;
+      letter-spacing: 0.3px;
+    }
+    .panorama-right {
+      background: #fff;
+      border-radius: 32px 32px 32px 8px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      border: 1px solid #eae3d8;
+      align-self: center;
+    }
+    .panorama-right .featured-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--slate);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .panorama-right h3 {
+      font-size: 1.5rem;
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+    }
+    .panorama-right .meta { font-size: 0.8rem; color: #5f5b55; }
+
+    /* ----- currents (category grid) ----- */
+    .currents {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 4rem 0 5rem;
+    }
+    .current-card {
+      background: #fff;
+      border-radius: 28px 8px 28px 8px;
+      padding: 1.8rem 2rem 1.8rem 2rem;
+      border: 1px solid #e6ddd2;
+      transition: 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .current-card:hover { transform: translateY(-6px); box-shadow: 0 18px 32px -12px rgba(0,0,0,0.08); border-color: var(--gold); }
+    .current-card .emoji-big { font-size: 2.4rem; margin-bottom: 0.5rem; }
+    .current-card h3 { font-size: 1.8rem; }
+    .current-card p { font-size: 0.95rem; color: #4b4742; margin: 0.5rem 0 1rem; }
+
+    /* ----- knowledge stream (article list, floating cards) ----- */
+    .stream {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      margin: 3rem 0 4rem;
+    }
+    .stream-item {
+      background: #fff;
+      border-radius: 40px 8px 40px 8px;
+      padding: 1.8rem 2.8rem 1.8rem 2.8rem;
+      border-left: 6px solid var(--gold);
+      box-shadow: 0 8px 18px -6px rgba(0,0,0,0.02);
+      transition: 0.2s;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .stream-item:hover { background: #fcfaf7; border-left-width: 10px; }
+    .stream-content h2 { font-size: 1.9rem; margin-bottom: 0.25rem; }
+    .stream-content .excerpt { color: #4f4b45; margin: 0.4rem 0 0.8rem; }
+    .stream-meta { font-size: 0.8rem; color: #77716a; display: flex; gap: 1.2rem; }
+    .stream-meta span { background: var(--silk); padding: 0.1rem 0.8rem; border-radius: 30px; }
+    .stream-stats { text-align: right; }
+    .stream-stats .pill-stat { background: var(--gold-light); padding: 0.2rem 1.2rem; border-radius: 40px; font-size: 0.75rem; font-weight: 600; }
+
+    /* ----- library / archive (unique) ----- */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+      margin: 4rem 0;
+    }
+    .lib-card {
+      background: #f0ece5;
+      border-radius: 20px 4px 20px 4px;
+      padding: 1.5rem 1.2rem;
+      border: 1px solid #dfd7cb;
+      transition: 0.2s;
+    }
+    .lib-card:hover { background: #e8e0d4; border-radius: 4px 20px 4px 20px; }
+    .lib-card .year { font-size: 2rem; font-weight: 300; color: var(--gold); font-family: 'Source Serif Pro', serif; }
+    .lib-card h4 { font-size: 1.1rem; margin: 0.2rem 0; }
+    .lib-card .count { font-size: 0.8rem; color: #5f5a52; }
+
+    /* ---- footer: layered, unique ---- */
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+
+    /* ----- utility & extra pages (minimal) ----- */
+    .page-header { font-size: 2.8rem; border-bottom: 4px solid var(--gold); padding-bottom: 0.5rem; margin: 2.5rem 0 2rem; }
+    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
+    .content-card { background: #fff; padding: 2rem; border-radius: 24px 8px 24px 8px; border: 1px solid #e2dbd0; }
+    .faq-item { border-bottom: 1px solid #e2dbd0; padding: 1.2rem 0; }
+    .faq-item q { font-weight: 500; display: block; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .panorama { grid-template-columns: 1fr; padding: 1.8rem; }
+      .panorama-left h1 { font-size: 2.8rem; }
+      .currents { grid-template-columns: 1fr 1fr; }
+      .library-grid { grid-template-columns: 1fr 1fr; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+    }
+    @media (max-width: 600px) {
+      .currents { grid-template-columns: 1fr; }
+      .library-grid { grid-template-columns: 1fr; }
+      .footer-lichess { grid-template-columns: 1fr; }
+      .stream-item { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation: unique floating pill -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+   <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </nav>
+
+  <!-- panorama hero – editorial split -->
+  <section class="panorama">
+    <div class="panorama-left">
+      <span class="pill-tag">✦ current issue</span>
+      <h1>Fermenting <em>ideas</em> & <br>dough culture</h1>
+      <p>Where craft, science, and storytelling rise together. Liravia Dough Harbor is a knowledge kitchen for bakers, writers, and curious minds.</p>
+      <div style="display: flex; gap: 1.2rem; flex-wrap: wrap;">
+        <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc;">#sourdough</span>
+        <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc;">#fermentation</span>
+        <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc;">#breadpoetry</span>
+      </div>
+    </div>
+    <div class="panorama-right">
+      <div class="featured-label">★ featured article</div>
+      <h3>The alchemy of wild yeast</h3>
+      <p style="color:#3f3d39; font-size:0.95rem;">A deep dive into flour, water, and the invisible choreography of microorganisms.</p>
+      <div class="meta">by Emilia Rye · 12 min read</div>
+      <div style="margin-top:1rem; background:#f0ece5; border-radius:60px; padding:0.2rem 1.2rem; display:inline-block; font-size:0.8rem;">📖 long-form</div>
+    </div>
+  </section>
+
+  <!-- categories: 'currents' with unique card design -->
+  <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 0.5rem;">
+    <h2 style="font-size: 2.2rem; font-weight: 600;">currents</h2>
+    <a href="#" style="color: var(--gold); font-weight: 500; border-bottom: 1px solid;">all topics →</a>
+  </div>
+  <div class="currents">
+    <div class="current-card"><span class="emoji-big">🌾</span><h3>Grains</h3><p>Heritage wheats, milling, and terroir</p><span style="background:var(--silk); padding:0.1rem 1rem; border-radius:30px; font-size:0.75rem;">12 articles</span></div>
+    <div class="current-card"><span class="emoji-big">🫧</span><h3>Leaven</h3><p>Starter science, hydration, and rhythm</p><span style="background:var(--silk); padding:0.1rem 1rem; border-radius:30px; font-size:0.75rem;">8 articles</span></div>
+    <div class="current-card"><span class="emoji-big">📖</span><h3>Kitchen lore</h3><p>Stories, tools, and bread wisdom</p><span style="background:var(--silk); padding:0.1rem 1rem; border-radius:30px; font-size:0.75rem;">15 articles</span></div>
+  </div>
+
+  <!-- knowledge stream: long-form articles (unique layout) -->
+  <div style="display: flex; justify-content: space-between; align-items: baseline;">
+    <h2 style="font-size: 2.2rem;">deep reads</h2>
+    <a href="#" style="color: var(--gold);">archive →</a>
+  </div>
+  <div class="stream">
+    <div class="stream-item">
+      <div class="stream-content">
+        <h2>The hydration matrix: water’s hidden voice</h2>
+        <div class="excerpt">Understanding how water activity shapes crumb, crust, and flavor. A technical yet poetic exploration for bakers who chase the perfect loaf.</div>
+        <div class="stream-meta"><span>📅 may 2026</span><span>⏱ 18 min</span><span>🏷️ technique</span></div>
+      </div>
+      <div class="stream-stats"><span class="pill-stat">★ 4.8</span><div style="margin-top:0.4rem; font-size:0.8rem;">1.2k reads</div></div>
+    </div>
+    <div class="stream-item">
+      <div class="stream-content">
+        <h2>Wild fermentation: a living pantry</h2>
+        <div class="excerpt">Beyond sourdough — cultivating kefir, kombucha, and vegetable ferments. A guide to harnessing microbial complexity.</div>
+        <div class="stream-meta"><span>📅 apr 2026</span><span>⏱ 22 min</span><span>🏷️ fermentation</span></div>
+      </div>
+      <div class="stream-stats"><span class="pill-stat">★ 4.9</span><div style="margin-top:0.4rem; font-size:0.8rem;">2.4k reads</div></div>
+    </div>
+    <div class="stream-item">
+      <div class="stream-content">
+        <h2>Bread as ritual: from hearth to table</h2>
+        <div class="excerpt">Anthropological notes on baking traditions, communal ovens, and the sacred geometry of scoring.</div>
+        <div class="stream-meta"><span>📅 mar 2026</span><span>⏱ 15 min</span><span>🏷️ culture</span></div>
+      </div>
+      <div class="stream-stats"><span class="pill-stat">★ 4.7</span><div style="margin-top:0.4rem; font-size:0.8rem;">940 reads</div></div>
+    </div>
+  </div>
+
+  <!-- library grid (archive style) unique -->
+  <div style="margin-top: 3rem;">
+    <h2 style="font-size: 2.2rem; border-bottom: 2px dashed var(--gold); padding-bottom: 0.3rem;">library · by year</h2>
+    <div class="library-grid">
+      <div class="lib-card"><div class="year">'26</div><h4>New Ferments</h4><div class="count">6 entries</div></div>
+      <div class="lib-card"><div class="year">'25</div><h4>Flour Stories</h4><div class="count">11 entries</div></div>
+      <div class="lib-card"><div class="year">'24</div><h4>Oven Alchemy</h4><div class="count">9 entries</div></div>
+      <div class="lib-card"><div class="year">'23</div><h4>Starter Diaries</h4><div class="count">7 entries</div></div>
+    </div>
+  </div>
+
+  <!-- sample extra pages (minimal) – shown as cards -->
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin: 2.5rem 0 1rem;">
+    <a href="#" style="background: #e8e0d4; padding: 0.8rem; border-radius: 60px 8px 60px 8px; text-align: center; font-size:0.8rem;">About</a>
+    <a href="#" style="background: #e8e0d4; padding: 0.8rem; border-radius: 8px 60px 8px 60px; text-align: center; font-size:0.8rem;">Authors</a>
+    <a href="#" style="background: #e8e0d4; padding: 0.8rem; border-radius: 60px 8px 60px 8px; text-align: center; font-size:0.8rem;">Resources</a>
+    <a href="#" style="background: #e8e0d4; padding: 0.8rem; border-radius: 8px 60px 8px 60px; text-align: center; font-size:0.8rem;">FAQ</a>
+  </div>
+
+  <!-- footer: unique layered -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="#">Home</a><br><a href="#">Blog</a><br><a href="#">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="#">Privacy</a><br><a href="#">Terms</a><br><a href="#">Cookies</a><br><a href="#">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="#">About</a><br><a href="#">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+  <!-- additional pages links (privacy, etc) in footer already -->
+</div>
+<!-- minimal extra pages displayed as text-links -->
+</body>
+</html>

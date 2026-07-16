@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Liravia Dough Harbor</title>
+  <!-- premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to main) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+    /* ---------- about page specific ---------- */
+    .about-hero {
+      background: var(--silk);
+      border-radius: 48px 8px 48px 8px;
+      padding: 3rem 3.5rem;
+      margin-bottom: 3rem;
+      border: 1px solid #e2dbd0;
+      box-shadow: 0 12px 28px -10px rgba(0,0,0,0.03);
+    }
+    .about-hero h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .about-hero h1 em { color: var(--gold); font-style: normal; }
+    .about-hero p {
+      font-size: 1.2rem;
+      color: #3f3d39;
+      max-width: 80%;
+      font-weight: 300;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 3rem 0 4rem;
+    }
+    .about-card {
+      background: #fff;
+      border-radius: 28px 8px 28px 8px;
+      padding: 2rem 2.2rem;
+      border: 1px solid #e6ddd2;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+    .about-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .about-card .emoji-big { font-size: 2.8rem; margin-bottom: 0.3rem; }
+    .about-card h3 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    .about-card p { color: #4b4742; }
+    .team-section {
+      margin: 4rem 0 3rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .team-member {
+      background: #fcfaf7;
+      border-radius: 40px 8px 40px 8px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #e6ddd2;
+      text-align: center;
+    }
+    .team-member .avatar {
+      width: 80px;
+      height: 80px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: #3f3d39;
+    }
+    .team-member h4 { font-size: 1.3rem; }
+    .team-member .role { font-size: 0.8rem; color: var(--gold); font-weight: 600; letter-spacing: 0.3px; }
+    .timeline-block {
+      background: #fff;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.5rem 3rem;
+      border-left: 8px solid var(--gold);
+      margin: 2.5rem 0;
+    }
+    .timeline-block h2 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .timeline-block ul { list-style: none; }
+    .timeline-block li { padding: 0.6rem 0; border-bottom: 1px solid #eae3d8; display: flex; gap: 1rem; }
+    .timeline-block .year { font-weight: 600; color: var(--gold); min-width: 4rem; }
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .about-hero p { max-width: 100%; }
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .footer-lichess { grid-template-columns: 1fr; }
+      .about-hero { padding: 2rem; }
+      .about-hero h1 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation: floating pill (exactly as main) -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="border-bottom-color: var(--gold); color:#fff;">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- about hero -->
+  <section class="about-hero">
+    <span class="pill-tag" style="display:inline-block; background:var(--gold-light); padding:0.2rem 1.2rem; border-radius:40px; font-size:0.8rem; font-weight:600; color:#2f2c27; letter-spacing:0.3px;">✦ about the harbor</span>
+    <h1>Where <em>dough</em> meets <br>knowledge & craft</h1>
+    <p>Liravia Dough Harbor is a living archive and kitchen table for bakers, writers, and fermentation enthusiasts. We believe in the poetry of flour, water, and time.</p>
+  </section>
+
+  <!-- about grid: philosophy, mission, values -->
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="emoji-big">🌱</div>
+      <h3>Philosophy</h3>
+      <p>We see bread as a cultural artifact, a scientific frontier, and a daily ritual. Our approach is slow, curious, and deeply rooted in tradition — but never stagnant.</p>
+    </div>
+    <div class="about-card">
+      <div class="emoji-big">📚</div>
+      <h3>Mission</h3>
+      <p>To cultivate a rich, accessible knowledge base that bridges artisan baking with food science, history, and storytelling. We ferment ideas as carefully as we tend starters.</p>
+    </div>
+    <div class="about-card">
+      <div class="emoji-big">🤲</div>
+      <h3>Values</h3>
+      <p>Curiosity, integrity, and craft. We honor the hands that shape dough, the microbes that transform it, and the communities that gather around bread.</p>
+    </div>
+    <div class="about-card">
+      <div class="emoji-big">🧭</div>
+      <h3>Approach</h3>
+      <p>Every article is a journey — from grain to crumb, from starter to story. We blend technical depth with warmth, making complex ideas feel like conversation.</p>
+    </div>
+  </div>
+
+  <!-- timeline / origin story -->
+  <div class="timeline-block">
+    <h2>⏳ our story</h2>
+    <ul>
+      <li><span class="year">2020</span> <span>Founded as a small newsletter for sourdough bakers during the pandemic.</span></li>
+      <li><span class="year">2022</span> <span>Expanded into fermentation science, grain sourcing, and bread anthropology.</span></li>
+      <li><span class="year">2024</span> <span>Launched the Liravia Dough Harbor library — a curated collection of recipes, essays, and research.</span></li>
+      <li><span class="year">2026</span> <span>Now a global community of bakers, writers, and curious minds. Always rising.</span></li>
+    </ul>
+  </div>
+
+  <!-- team section -->
+  <div class="team-section">
+    <h2 style="font-size: 2.2rem; border-bottom: 2px dashed var(--gold); padding-bottom: 0.3rem;">✦ the crew</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="avatar">🌾</div>
+        <h4>Emilia Rye</h4>
+        <div class="role">Editor-in-Chief · Baker</div>
+        <p style="font-size:0.9rem; margin-top:0.4rem; color:#4b4742;">Obsessed with heritage grains and the poetry of fermentation.</p>
+      </div>
+      <div class="team-member">
+        <div class="avatar">🔬</div>
+        <h4>Dr. Kael M. </h4>
+        <div class="role">Science Contributor</div>
+        <p style="font-size:0.9rem; margin-top:0.4rem; color:#4b4742;">Microbiologist turned bread nerd. Loves starters and sourdough ecosystems.</p>
+      </div>
+      <div class="team-member">
+        <div class="avatar">📖</div>
+        <h4>Rosa Santos</h4>
+        <div class="role">Storyteller & Historian</div>
+        <p style="font-size:0.9rem; margin-top:0.4rem; color:#4b4742;">Digs into baking traditions, folklore, and the social life of bread.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer: unique layered (exactly as main) -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="privacy.html">Privacy</a><br><a href="terms.html">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclamier.html">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+</div>
+</body>
+</html>

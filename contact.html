@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liravia Dough · Contact</title>
+  <!-- premium typography: inter & source serif pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+Pro:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (identical to main) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f5f0;
+      color: #1d1c1a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4 { font-family: 'Source Serif Pro', serif; font-weight: 600; letter-spacing: -0.02em; }
+    :root {
+      --ink: #1d1c1a;
+      --paper: #f7f5f0;
+      --gold: #b8944b;
+      --gold-light: #e6d5b3;
+      --slate: #3a3f44;
+      --silk: #f0ede7;
+      --border-subtle: #e2dbd0;
+    }
+    /* ----- navigation: floating pill (unique) ----- */
+    .nav-pill {
+      background: rgba(29, 28, 26, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.65rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem auto 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+      max-width: 1200px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(15deg);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold);
+    }
+    .brand-name {
+      font-family: 'Source Serif Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    .brand-name span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .nav-links a { transition: 0.2s; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: #1d1c1a;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #dbb05c; transform: scale(1.02); }
+    /* ----- contact hero (panorama variant) ----- */
+    .contact-panorama {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      margin: 1rem 0 3rem;
+      background: var(--silk);
+      border-radius: 48px 48px 48px 8px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.05);
+      border: 1px solid #e8e0d6;
+    }
+    .contact-panorama h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+    .contact-panorama h1 em { color: var(--gold); font-style: normal; }
+    .contact-panorama p {
+      font-size: 1.1rem;
+      color: #3f3d39;
+      max-width: 90%;
+      font-weight: 300;
+    }
+    .contact-details {
+      background: #fff;
+      border-radius: 32px 32px 32px 8px;
+      padding: 1.8rem 2rem;
+      border: 1px solid #eae3d8;
+      align-self: center;
+    }
+    .contact-details .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--slate);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .contact-details .info-line {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+      font-size: 0.95rem;
+    }
+    .contact-details .info-line strong { min-width: 70px; color: #1d1c1a; }
+    .contact-details .info-line a { color: var(--slate); border-bottom: 1px dotted transparent; }
+    .contact-details .info-line a:hover { border-bottom-color: var(--gold); color: #1d1c1a; }
+    /* ----- form card (unique) ----- */
+    .form-card {
+      background: #fff;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.5rem 3rem;
+      border: 1px solid #e6ddd2;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      margin: 2rem 0 3rem;
+    }
+    .form-card h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .form-card .sub {
+      color: #5f5b55;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .form-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group.full { grid-template-columns: 1fr; }
+    .form-group label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #2f2c27;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid #d4cbbc;
+      border-radius: 40px;
+      background: #fcfaf7;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 148, 75, 0.2);
+    }
+    .form-group textarea { border-radius: 24px; resize: vertical; min-height: 120px; }
+    .btn-submit {
+      background: var(--gold);
+      border: none;
+      padding: 0.8rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1d1c1a;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(184, 148, 75, 0.2);
+      margin-top: 0.8rem;
+    }
+    .btn-submit:hover { background: #dbb05c; transform: scale(1.02); }
+    /* ----- footer (identical) ----- */
+    .footer-lichess {
+      background: #1d1c1a;
+      color: #cccbc7;
+      border-radius: 60px 60px 0 0;
+      padding: 3.5rem 3rem 2rem 3rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-lichess .brand { color: #fff; }
+    .footer-lichess .brand span { color: var(--gold-light); }
+    .footer-lichess a { color: #b5b0a8; border-bottom: 1px dotted transparent; }
+    .footer-lichess a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .footer-lichess .col h4 { color: #fff; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 0.3px; }
+    .footer-lichess .col p { font-size: 0.85rem; line-height: 1.8; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .contact-panorama { grid-template-columns: 1fr; padding: 1.8rem; }
+      .contact-panorama h1 { font-size: 2.6rem; }
+      .form-group { grid-template-columns: 1fr; }
+      .footer-lichess { grid-template-columns: 1fr 1fr; }
+      .nav-pill { flex-wrap: wrap; gap: 0.8rem; }
+    }
+    @media (max-width: 600px) {
+      .footer-lichess { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .contact-panorama { padding: 1.2rem; }
+      .form-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation: floating pill (exactly as main) -->
+  <nav class="nav-pill">
+    <div class="nav-brand">
+      <span class="logo-icon"></span>
+      <span class="brand-name">Liravia <span>Dough</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" style="border-bottom-color: var(--gold);">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- contact panorama -->
+  <section class="contact-panorama">
+    <div>
+      <span class="pill-tag" style="display:inline-block; background:var(--gold-light); padding:0.25rem 1.2rem; border-radius:40px; font-size:0.8rem; font-weight:600; color:#2f2c27; letter-spacing:0.3px;">✉️ reach out</span>
+      <h1>Let’s <em>connect</em> &<br>rise together</h1>
+      <p>Have a sourdough story, a question about fermentation, or a collaboration idea? We’re all ears — and always ready to talk bread, culture, and craft.</p>
+      <div style="display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1.2rem;">
+        <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc;">#bakerchat</span>
+        <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc;">#doughlove</span>
+        <span style="background:#fff; padding:0.2rem 1.5rem; border-radius:40px; border:1px solid #d4cbbc;">#fermentforum</span>
+      </div>
+    </div>
+    <div class="contact-details">
+      <div class="label">⚡ direct line</div>
+      <div class="info-line"><strong>Email</strong> <a href="mailto:hello@liraviadough.com">hello@liraviadough.com</a></div>
+      <div class="info-line"><strong>Studio</strong> 48 Ferment Lane, Breadtown</div>
+      <div class="info-line"><strong>Social</strong> @liraviadough</div>
+      <div style="margin-top:1.2rem; background:#f0ece5; border-radius:60px; padding:0.2rem 1.2rem; display:inline-block; font-size:0.8rem;">📬 reply within 24h</div>
+    </div>
+  </section>
+
+  <!-- contact form: unique card -->
+  <div class="form-card">
+    <h2>Send a <span style="color: var(--gold);">note</span></h2>
+    <div class="sub">We’d love to hear from you — whether it’s a baking triumph, a question, or just to say hello.</div>
+    <form>
+      <div class="form-group">
+        <div><label>Your name</label><input type="text" placeholder="e.g. Margot Leaven" /></div>
+        <div><label>Email address</label><input type="email" placeholder="margot@rise.com" /></div>
+      </div>
+      <div class="form-group full">
+        <label>Subject</label>
+        <input type="text" placeholder="What’s on your mind?" />
+      </div>
+      <div class="form-group full">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your dough, your questions, or your ideas..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">✦ send message</button>
+      <p style="margin-top: 1rem; font-size: 0.8rem; color: #6f6a62;">We respect your privacy. Your message is safe with us.</p>
+    </form>
+  </div>
+
+  <!-- additional contact info cards (like library style) -->
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 3rem;">
+    <div style="background:#fff; border-radius: 28px 8px 28px 8px; padding: 1.5rem; border:1px solid #e6ddd2;">
+      <div style="font-size:2rem;">📞</div>
+      <h4 style="margin:0.3rem 0;">Call</h4>
+      <p style="font-size:0.9rem; color:#4b4742;">+1 (555) 282-2026<br><span style="font-size:0.75rem; color:#77716a;">Mon–Fri, 9am–6pm EST</span></p>
+    </div>
+    <div style="background:#fff; border-radius: 8px 28px 8px 28px; padding: 1.5rem; border:1px solid #e6ddd2;">
+      <div style="font-size:2rem;">🐦</div>
+      <h4 style="margin:0.3rem 0;">Social</h4>
+      <p style="font-size:0.9rem; color:#4b4742;">@liraviadough on X, IG<br><span style="font-size:0.75rem; color:#77716a;">daily bread stories</span></p>
+    </div>
+    <div style="background:#fff; border-radius: 28px 8px 28px 8px; padding: 1.5rem; border:1px solid #e6ddd2;">
+      <div style="font-size:2rem;">📍</div>
+      <h4 style="margin:0.3rem 0;">Visit</h4>
+      <p style="font-size:0.9rem; color:#4b4742;">48 Ferment Lane, Breadtown<br><span style="font-size:0.75rem; color:#77716a;">by appointment only</span></p>
+    </div>
+  </div>
+
+  <!-- footer: unique layered (identical to main) -->
+  <footer class="footer-lichess">
+    <div class="brand"><h3 style="color:#fff; font-size:1.8rem;">Liravia <span>Dough</span></h3><p style="margin-top:0.3rem;">Knowledge, craft, and the living dough.</p><p style="font-size:0.75rem; margin-top:1rem;">© 2026 · all rights reserved</p></div>
+    <div class="col"><h4>Explore</h4><p><a href="index.html">Home</a><br><a href="#">Blog</a><br><a href="categories.html">Categories</a><br><a href="#">Archive</a></p></div>
+    <div class="col"><h4>Information</h4><p><a href="privacy.html">Privacy</a><br><a href="terms.html">Terms</a><br><a href="cookies.html">Cookies</a><br><a href="disclamier.html">Disclaimer</a></p></div>
+    <div class="col"><h4>Connect</h4><p><a href="about.html">About</a><br><a href="contact.html">Contact</a><br><a href="#">Editorial Policy</a><br><a href="#">Sitemap</a></p></div>
+  </footer>
+
+</div>
+</body>
+</html>
